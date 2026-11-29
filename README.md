@@ -12,7 +12,8 @@ Android 9, 2 GB RAM): a home screen with radio, music, phone and a big map panel
   [MapLibre](https://maplibre.org) map, routes calculated on the unit by
   [Valhalla](https://github.com/valhalla/valhalla), turn-by-turn guidance by
   [Ferrostar](https://github.com/stadiamaps/ferrostar) (turn arrows, lanes, voice, speed limits,
-  rerouting), offline search, and areas (map + routes + search) to download. Enter the code in
+  rerouting), offline search, and areas (map + routes + search) to download. Licences are available
+  at [savage-software.com](https://savage-software.com); enter the code in
   **Settings → Navigation → Map → Licence**. An expired licence keeps what is on the unit working;
   new downloads and the route server need a valid one.
 
