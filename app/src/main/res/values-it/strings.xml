@@ -651,6 +651,7 @@ Scarica una zona in Impostazioni → Navigazione → Mappa → Zone.</string>
     <string name="licentie_verlengen">Scaduta</string>
     <string name="licentie_titel">Codice di licenza</string>
     <string name="licentie_uitleg">Digita il tuo codice (KGN-…). L’app scarica la licenza una volta dal server e poi la controlla senza connessione.</string>
+    <string name="licentie_waar">Le licenze sono disponibili su savage-software.com.</string>
     <string name="licentie_activeer">Attiva</string>
     <string name="licentie_klaar">Licenza attiva: %1$s</string>
     <string name="licentie_onbekend">Questo codice non è noto.</string>

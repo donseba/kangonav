@@ -651,6 +651,7 @@ Fetch an area in Settings → Navigation → Map → Areas.</string>
     <string name="licentie_verlengen">Expired</string>
     <string name="licentie_titel">Licence code</string>
     <string name="licentie_uitleg">Type your code (KGN-…). The app fetches the licence once from the server and then checks it without a connection.</string>
+    <string name="licentie_waar">Licences are available at savage-software.com.</string>
     <string name="licentie_activeer">Activate</string>
     <string name="licentie_klaar">Licence active: %1$s</string>
     <string name="licentie_onbekend">This code is not known.</string>

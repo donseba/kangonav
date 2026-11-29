@@ -420,12 +420,13 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
     private fun licenceRow() {
         val info = Licentie.info(this)
         val (summary, badge) = when (Licentie.state(this)) {
-            Licentie.State.NONE -> getString(R.string.licentie_geen) to Badge(getString(R.string.licentie_invoeren), R.color.ok)
+            Licentie.State.NONE -> getString(R.string.licentie_geen) + "\n" + getString(R.string.licentie_waar) to
+                Badge(getString(R.string.licentie_invoeren), R.color.ok)
             Licentie.State.VALID -> (
                 if (info!!.until.isEmpty()) getString(R.string.licentie_altijd, info.name)
                 else getString(R.string.licentie_geldig, info.name, info.until)
                 ) to Badge(getString(R.string.licentie_actief), R.color.ok)
-            Licentie.State.EXPIRED -> getString(R.string.licentie_verlopen, info!!.name, info.until) to
+            Licentie.State.EXPIRED -> getString(R.string.licentie_verlopen, info!!.name, info.until) + "\n" + getString(R.string.licentie_waar) to
                 Badge(getString(R.string.licentie_verlengen), R.color.risk_high)
         }
         row(getString(R.string.licentie), summary, badge) { licenceDialog(thenMapLibre = false) }
@@ -442,7 +443,8 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
             setPadding(dp(20), dp(8), dp(20), 0)
             addView(field)
         }
-        val message = (if (thenMapLibre) getString(R.string.licentie_nodig) + "\n\n" else "") + getString(R.string.licentie_uitleg)
+        val message = (if (thenMapLibre) getString(R.string.licentie_nodig) + "\n\n" else "") + getString(R.string.licentie_uitleg) +
+            "\n\n" + getString(R.string.licentie_waar)
         AlertDialog.Builder(this, dialogTheme(night))
             .setTitle(R.string.licentie_titel)
             .setMessage(message)

@@ -651,6 +651,7 @@ Hole ein Gebiet in Einstellungen → Navigation → Karte → Gebiete.</string>
     <string name="licentie_verlengen">Abgelaufen</string>
     <string name="licentie_titel">Lizenzcode</string>
     <string name="licentie_uitleg">Gib deinen Code ein (KGN-…). Die App holt die Lizenz einmal vom Server und prüft sie danach ohne Verbindung.</string>
+    <string name="licentie_waar">Lizenzen gibt es auf savage-software.com.</string>
     <string name="licentie_activeer">Aktivieren</string>
     <string name="licentie_klaar">Lizenz aktiv: %1$s</string>
     <string name="licentie_onbekend">Dieser Code ist nicht bekannt.</string>

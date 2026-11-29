@@ -657,6 +657,7 @@ Haal een gebied op in Instellingen → Navigatie → Kaart → Gebieden.</string
     <string name="licentie_verlengen">Verlopen</string>
     <string name="licentie_titel">Licentiecode</string>
     <string name="licentie_uitleg">Typ je code (KGN-…). De app haalt de licentie één keer op bij de server en controleert hem daarna zonder verbinding.</string>
+    <string name="licentie_waar">Een licentie haal je op savage-software.com.</string>
     <string name="licentie_activeer">Activeren</string>
     <string name="licentie_klaar">Licentie actief: %1$s</string>
     <string name="licentie_onbekend">Deze code is niet bekend.</string>

@@ -651,6 +651,7 @@ Récupérez une zone dans Réglages → Navigation → Carte → Zones.</string>
     <string name="licentie_verlengen">Expirée</string>
     <string name="licentie_titel">Code de licence</string>
     <string name="licentie_uitleg">Saisissez votre code (KGN-…). L’app récupère la licence une fois auprès du serveur, puis la vérifie sans connexion.</string>
+    <string name="licentie_waar">Les licences sont disponibles sur savage-software.com.</string>
     <string name="licentie_activeer">Activer</string>
     <string name="licentie_klaar">Licence active : %1$s</string>
     <string name="licentie_onbekend">Ce code n’est pas connu.</string>
