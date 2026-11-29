@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light (day): readable in sunlight. The dark set for night is in values-night. -->
+    <color name="bg">#E6EAF0</color>
+    <color name="tile">#FFFFFF</color>
+    <color name="bar">#FFFFFF</color>
+    <color name="text">#161B22</color>
+    <color name="text_secondary">#5B6573</color>
+    <color name="icon">#2B333D</color>
+
+    <color name="nav_tile">#D3E3F2</color>
+    <color name="nav_button">#D6E8F8</color>
+    <color name="nav_border">#7FA9CF</color>
+    <color name="nav_text">#0D3352</color>
+    <color name="nav_text_dim">#47698A</color>
+
+    <color name="active_border">#1E6FB5</color>
+    <color name="accent_fill">#1E6FB5</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="ripple">#1F000000</color>
+    <!-- Control buttons (toggles, transport, keys): a filled surface with a faint edge so
+         they read as real buttons, like the mockups. Night variants in values-night. -->
+    <color name="control_fill">#DCE3EC</color>
+    <color name="control_stroke">#C3CDD9</color>
+    <color name="scale_fill">#E8ECF2</color>
+    <color name="track">#C7D0DB</color>
+
+    <!-- New shell UI (see ShellActivity): teal accent, matching the mockups. -->
+    <color name="teal">#0E8FA3</color>
+    <color name="teal_dim">#2A6E7C</color>
+    <color name="on_teal">#FFFFFF</color>
+    <color name="nav_item_text">#2B333D</color>
+    <color name="nav_item_text_active">#FFFFFF</color>
+
+    <!-- Accent presets for the ?attr/accentColor theme attribute (Settings > Weergave). Same in
+         day and night. teal is the default. -->
+    <color name="accent_teal">#119AAE</color>
+    <color name="accent_blue">#2F6FD0</color>
+    <color name="accent_green">#1E9E57</color>
+    <color name="accent_orange">#E07B1A</color>
+    <color name="accent_red">#D64545</color>
+    <color name="accent_purple">#7C53D6</color>
+
+    <!-- Status in the settings: fine, worth a look, suspicious / missing. -->
+    <color name="ok">#2E7D32</color>
+    <color name="risk_medium">#A85F00</color>
+    <color name="risk_high">#C62828</color>
+
+    <!-- Navigation: the faster-route offer and the route-preview labels. Same day and night. -->
+    <color name="route_faster">#2E9E57</color>
+    <color name="route_label_other">#333B45</color>
+    <!-- Our speed above the posted limit: a little (up to 5 km/h) and more. -->
+    <color name="speed_slight">#E07B1A</color>
+    <color name="speed_over">#D32F2F</color>
+</resources>

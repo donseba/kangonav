@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text and icons on a bg_toggle chip: white on the accent fill when it is on. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/on_accent" android:state_selected="true" />
+    <item android:color="@color/text" />
+</selector>

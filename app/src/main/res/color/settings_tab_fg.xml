@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings tab label: white on the accent fill when selected, like the home screen's rail. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/nav_item_text_active" android:state_selected="true" />
+    <item android:color="@color/nav_item_text" />
+</selector>

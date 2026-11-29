@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The car on the map: an arrow pointing the way we drive, in the accent colour with a white
+     edge and a soft shadow so it stands out on the blue route line. Drawn into a bitmap by
+     MapNavigator.showPuck, so the theme's accent colour resolves. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp" android:height="44dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#40000000" android:strokeColor="#40000000" android:strokeWidth="5"
+        android:strokeLineJoin="round" android:pathData="M24,8.5 L38,41.5 L24,34.5 L10,41.5 Z" />
+    <path android:fillColor="?attr/accentColor" android:strokeColor="#FFFFFF" android:strokeWidth="3.5"
+        android:strokeLineJoin="round" android:pathData="M24,6 L38,39 L24,32 L10,39 Z" />
+</vector>

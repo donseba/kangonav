@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/ripple">
+    <item>
+        <selector>
+            <!-- The current source: blue like the navigation panel, with a bright edge. -->
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/nav_button" />
+                    <stroke android:width="2dp" android:color="@color/active_border" />
+                    <corners android:radius="@dimen/corner" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/tile" />
+                    <corners android:radius="@dimen/corner" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

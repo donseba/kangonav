@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Radio screen (see RadioScreen): a tuner card on the left, a station list on the right. The
+     live frequency / RDS come from RadioController on the unit; the emulator shows defaults. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <!-- ===== Tuner card ===== -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginRight="@dimen/gap"
+        android:background="@drawable/bg_tile"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header: title + FM/AM toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_radio"
+                android:tint="@color/icon" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/radio"
+                android:textColor="@color/text"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/radioFm"
+                android:layout_width="64dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_toggle"
+                android:gravity="center"
+                android:text="@string/fm"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/radioAm"
+                android:layout_width="64dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_toggle"
+                android:gravity="center"
+                android:text="@string/am"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/radioScan"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginLeft="12dp"
+                android:background="@drawable/bg_control"
+                android:drawableLeft="@drawable/ic_search"
+                android:drawablePadding="7dp"
+                android:gravity="center"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:text="@string/radio_scan"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Frequency + seek + favourite, near the top of the card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/radioPrev"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_control"
+                android:padding="16dp"
+                android:src="@drawable/ic_prev"
+                android:tint="@color/icon" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/radioFreq"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-light"
+                        android:text="100.7"
+                        android:textColor="@color/text"
+                        android:textSize="68sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="6dp"
+                        android:layout_marginBottom="14dp"
+                        android:text="MHz"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/radioStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Radio 100,7"
+                    android:textColor="@color/text"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/radioRds"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="FM · Stereo"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/radioNext"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_control"
+                android:padding="16dp"
+                android:src="@drawable/ic_next"
+                android:tint="@color/icon" />
+
+            <ImageView
+                android:id="@+id/radioStar"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_toggle"
+                android:padding="16dp"
+                android:src="@drawable/ic_star" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Tuning scale (pointer set by RadioScreen) -->
+        <com.donseba.kangonav.TuningScaleView
+            android:id="@+id/radioScale"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@drawable/bg_scale" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- The five preset stations (filled by RadioScreen; on other screens they are in the bar). -->
+        <LinearLayout
+            android:id="@+id/radioPresets"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </LinearLayout>
+
+    <!-- ===== Station list card (gives way to the nav panel while driving) ===== -->
+    <LinearLayout
+        android:id="@+id/radioListCard"
+        android:layout_width="@dimen/nav_panel_width"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_tile"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Alle / Favorieten filter -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/radioFilterAll"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_toggle"
+                android:gravity="center"
+                android:text="@string/radio_all"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/radioFilterFav"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_toggle"
+                android:drawableLeft="@drawable/ic_star"
+                android:drawablePadding="6dp"
+                android:gravity="center"
+                android:text="@string/radio_favorites"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/radioList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

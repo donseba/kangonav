@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Apps, at the very top: the unit's screen brightness. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="16dp"
+    android:paddingTop="6dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="14dp">
+
+    <ImageView
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/ic_brightness" />
+
+    <SeekBar
+        android:id="@+id/brightnessSeek"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="14dp"
+        android:layout_weight="1"
+        android:maxHeight="8dp"
+        android:minHeight="8dp"
+        android:paddingLeft="12dp"
+        android:paddingTop="14dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="14dp"
+        android:progressDrawable="@drawable/seek_track"
+        android:thumb="@drawable/seek_thumb"
+        android:thumbOffset="0dp" />
+
+    <TextView
+        android:id="@+id/brightnessValue"
+        android:layout_width="56dp"
+        android:layout_height="wrap_content"
+        android:gravity="right"
+        android:textColor="@color/text"
+        android:textSize="16sp" />
+</LinearLayout>

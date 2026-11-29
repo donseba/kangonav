@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+hidden-api-stubs/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+__pycache__/

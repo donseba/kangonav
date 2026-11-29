@@ -1,0 +1,7 @@
+kanGOnav probe
+
+Map data: © OpenStreetMap contributors, Open Database License (ODbL), openstreetmap.org/copyright
+Basemap: Protomaps (protomaps.com), code BSD-3-Clause, map design CC0
+Map renderer: MapLibre Native, BSD-2-Clause
+Fonts: Noto Sans, SIL Open Font License 1.1 (fonts/OFL.txt)
+Icons: Protomaps basemaps-assets, derived from tangrams/icons, MIT License

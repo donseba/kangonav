@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings: a named slider with its value on the right (Geluid: bass, treble). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="16dp"
+    android:paddingTop="2dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/sliderTitle"
+        android:layout_width="190dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text"
+        android:textSize="18sp" />
+
+    <SeekBar
+        android:id="@+id/sliderSeek"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxHeight="8dp"
+        android:minHeight="8dp"
+        android:paddingLeft="12dp"
+        android:paddingTop="16dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="16dp"
+        android:progressDrawable="@drawable/seek_track"
+        android:thumb="@drawable/seek_thumb"
+        android:thumbOffset="0dp" />
+
+    <TextView
+        android:id="@+id/sliderValue"
+        android:layout_width="56dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="right"
+        android:textColor="@color/text"
+        android:textSize="18sp" />
+</LinearLayout>

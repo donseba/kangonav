@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where the app gets its areas, routes and search index, and the public key that checks
+         licences. The areas source and the route server can be changed in Settings. -->
+    <string name="zoek_source_default" translatable="false">https://kangonav.rocketweb.nl/zoek/index.json</string>
+    <string name="kaart_source_default" translatable="false">https://kangonav.rocketweb.nl/gebieden/limburg/kaart.pmtiles</string>
+    <string name="route_source_default" translatable="false">https://kangonav.rocketweb.nl</string>
+    <string name="gebieden_source_default" translatable="false">https://kangonav.rocketweb.nl/gebieden/index.json</string>
+    <string name="licentie_publiek" translatable="false">MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAERlg4M20giD43fiQ5sxIlEUwGPYVtDEstJmMjpq3or1H1luV42ZsuZ7WqyWug9uRHbL1aVF7/6gDhxI8XLbYg4Q==</string>
+    <string name="route_file_source_default" translatable="false">https://kangonav.rocketweb.nl/routes/limburg.tar</string>
+</resources>

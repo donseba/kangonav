@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="gap">10dp</dimen>
+    <dimen name="rail_width">210dp</dimen>
+    <dimen name="rail_width_collapsed">80dp</dimen>
+    <!-- The right-hand column on Radio/Muziek/Bellen: their list, or the nav panel while driving. -->
+    <dimen name="nav_panel_width">360dp</dimen>
+    <dimen name="nav_mini_strip">72dp</dimen>
+    <dimen name="corner">14dp</dimen>
+    <!-- Panel-coloured frame round the map window; together with the gap it hides the window shadow. -->
+    <dimen name="map_frame">8dp</dimen>
+    <!-- Taller than the title bar Android puts on a freeform window, which the clock bar covers. -->
+    <dimen name="header_height">64dp</dimen>
+
+    <!-- Day: light system bars with dark icons. The night version is in values-night. -->
+    <style name="Base.Kangoo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Full screen: the clock bar shows the time, so the status bar would only show it twice.
+         Swiping down from the top still brings the status bar and notifications back. -->
+    <style name="Theme.Kangoo" parent="Base.Kangoo">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:colorAccent">@color/nav_text</item>
+        <item name="accentColor">@color/accent_teal</item>
+    </style>
+
+    <!-- Accent-colour variants (see Accent / Settings > Weergave); each only swaps accentColor. -->
+    <style name="Theme.Kangoo.Teal" parent="Theme.Kangoo" />
+    <style name="Theme.Kangoo.Blue" parent="Theme.Kangoo">
+        <item name="accentColor">@color/accent_blue</item>
+    </style>
+    <style name="Theme.Kangoo.Green" parent="Theme.Kangoo">
+        <item name="accentColor">@color/accent_green</item>
+    </style>
+    <style name="Theme.Kangoo.Orange" parent="Theme.Kangoo">
+        <item name="accentColor">@color/accent_orange</item>
+    </style>
+    <style name="Theme.Kangoo.Red" parent="Theme.Kangoo">
+        <item name="accentColor">@color/accent_red</item>
+    </style>
+    <style name="Theme.Kangoo.Purple" parent="Theme.Kangoo">
+        <item name="accentColor">@color/accent_purple</item>
+    </style>
+
+    <style name="Tile">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:gravity">top|center_horizontal</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/tile_text</item>
+        <item name="android:textSize">18sp</item>
+        <!-- Name (can wrap: "Android Auto") plus a status line ("speelt", "in gesprek"). -->
+        <item name="android:maxLines">3</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Settings screen. -->
+    <!-- Settings tabs: the home screen's rail items (fill in the accent colour when selected). -->
+    <style name="SettingsTab">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/bg_nav_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">12dp</item>
+    </style>
+
+    <style name="SettingsTabIcon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:tint">@color/settings_tab_icon</item>
+    </style>
+
+    <style name="SettingsTabText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">16dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/settings_tab_fg</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="SettingsSection">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/active_border</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingsNote">
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textIsSelectable">true</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingsButton">
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:textColor">@color/nav_text</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="MediaButton">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:background">@drawable/bg_round_button</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <!-- ===== New shell UI (ShellActivity) ===== -->
+    <style name="NavItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:background">@drawable/bg_nav_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">12dp</item>
+    </style>
+
+    <style name="NavIcon">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:tint">@color/icon</item>
+    </style>
+
+    <style name="NavText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">16dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/nav_item_text</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="BarButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginLeft">2dp</item>
+        <item name="android:layout_marginRight">2dp</item>
+        <item name="android:background">@drawable/bg_round_button</item>
+        <item name="android:padding">11dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/icon</item>
+    </style>
+
+    <style name="SectionPlaceholder">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <!-- Bellen screen. -->
+    <style name="PhoneTab">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_toggle</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="CallActionCol">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">6dp</item>
+        <item name="android:layout_marginRight">6dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="CallActionBtn">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:padding">15dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/icon</item>
+    </style>
+
+    <style name="CallActionLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">7dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- A switch in the route preview: avoid tolls / motorways / ferries (selected = avoided). -->
+    <style name="AvoidChip">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">9dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+</resources>

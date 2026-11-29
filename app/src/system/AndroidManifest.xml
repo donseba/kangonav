@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system version: runs as Android's system user. Only installs on firmware signed with the
+     same key as this APK (Android's public test key, see keys/aosp-test/README.md). Being the
+     system user gives it rights other apps lack (see SystemRights). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:sharedUserId="android.uid.system"
+    tools:ignore="SharedUserId">
+
+    <!-- To restart the unit from Settings (confirmReboot). Only the system version, signed with the
+         firmware key, is granted this. -->
+    <uses-permission android:name="android.permission.REBOOT" tools:ignore="ProtectedPermissions" />
+</manifest>

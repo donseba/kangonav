@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Hides the clock in the status bar (see StatusBarClock). Only adb can grant it, once. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- The brightness slider in Settings writes Android's own screen-brightness setting. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- A system right, only granted when the launcher is signed with the firmware's own key (see
+         SystemRights): switching other apps off without root (Cleanup). -->
+    <uses-permission
+        android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- The security check looks at every app, hidden ones included (Android 11+ package
+         visibility). Sideloaded, never on the Play Store, so its policy on this does not apply. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- The built-in USB music player (see MusicService): read the audio on the unit, and stay a
+         foreground service while it plays. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Settings > Offline kaart: the map import from a USB stick runs as a foreground service. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- The Bellen screen: dial through the HFP service, read contacts and the call log so
+         numbers show as names. On the system flavor these are auto-granted; on standard they
+         are requested at runtime when Telefoon is opened. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- The caller's number while ringing, and answering / ending a call from the bottom bar when
+         there is no HFP service (fallback to the platform telecom). -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+
+    <!-- The Mapbox map on the Home screen (see ShellActivity) needs the network for tiles. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Settings > Geluid: the equalizer on everything the unit plays (audio session 0). -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- In-launcher navigation on the Home map (see MapNavigator): the car's position + guidance. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Lets the launcher see every app that has an icon (Android 11+ package visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- MapLibre asks for Android 6, valhalla-mobile for 7 and Ferrostar for 7.1 (8 in practice:
+         java.time); the app stays
+         at 5 and only uses them from 8 on (MapLibreConnector.supported, Settings > Navigatie > Kaart >
+         Kaartmotor). The unit runs Android 9. -->
+    <uses-sdk tools:overrideLibrary="org.maplibre.android,com.stadiamaps.ferrostar.core,com.valhalla.valhalla" />
+
+    <application
+        android:name=".KangooApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Kangoo">
+
+        <!-- The new home screen (nav-rail shell). -->
+        <activity
+            android:name=".ShellActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Its own task, so it opens in front of the map window rather than behind it. -->
+        <!-- Settings > Inspectie > Netwerk blokkeren: the tunnel the blocked apps are sent into. -->
+        <service
+            android:name=".NetBlockService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/settings"
+            android:taskAffinity="com.donseba.kangonav.settings" />
+
+        <!-- Only exists so Android hands us the active media sessions for the "now playing" bar. -->
+        <service
+            android:name=".MediaListenerService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- The built-in USB music player (see MusicService / MusicPlayer). -->
+        <service
+            android:name=".MusicService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Offline maps from a USB stick (see MapImportService): its own process, so the copy goes on
+             when the settings page closes or the launcher restarts. -->
+        <service
+            android:name=".MapImportService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:process=":kaartimport" />
+
+        <!-- The search index downloaded per region (see ZoekDownloads): goes on when Settings closes. -->
+        <service
+            android:name=".ZoekDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- The areas (map + routes per area, see Gebieden): go on when Settings closes. -->
+        <service
+            android:name=".GebiedDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>

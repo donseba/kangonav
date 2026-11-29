@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything over HTTPS, except a server on the home network over plain HTTP: add its address
+     here. Every downloaded file is checked against its SHA-256 anyway. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">kangonav.local</domain>
+    </domain-config>
+</network-security-config>

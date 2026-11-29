@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Muziek screen (see MusicScreen): a now-playing card on the left (cover, title, seek,
+     transport) and a queue / USB-folders list on the right. Bound to the internal MusicPlayer; on
+     the emulator (no USB audio) it shows a set of demo tracks so the screen is usable to look at. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <!-- ===== Now-playing card ===== -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginRight="@dimen/gap"
+        android:background="@drawable/bg_tile"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header: title + repeat / shuffle / queue toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_music"
+                android:tint="@color/icon" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/music_usb"
+                android:textColor="@color/text"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:id="@+id/musicRepeat"
+                android:layout_width="46dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_toggle"
+                android:padding="9dp"
+                android:src="@drawable/ic_repeat"
+                android:tint="@color/icon" />
+
+            <ImageView
+                android:id="@+id/musicShuffle"
+                android:layout_width="46dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_toggle"
+                android:padding="9dp"
+                android:src="@drawable/ic_shuffle"
+                android:tint="@color/icon" />
+
+            <ImageView
+                android:id="@+id/musicQueueToggle"
+                android:layout_width="46dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_toggle"
+                android:padding="9dp"
+                android:src="@drawable/ic_list"
+                android:tint="@color/icon" />
+        </LinearLayout>
+
+        <!-- Cover + title/artist/album -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/musicArtFrame"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:background="@drawable/bg_album_placeholder">
+
+                <ImageView
+                    android:id="@+id/musicArtNote"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_gravity="center"
+                    android:alpha="0.85"
+                    android:src="@drawable/ic_music"
+                    android:tint="#FFFFFF" />
+
+                <ImageView
+                    android:id="@+id/musicArt"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="26dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/musicTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="2"
+                    android:text="Kangoo Blues"
+                    android:textColor="@color/text"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:id="@+id/musicArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="Demo Band"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/musicAlbum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="Road Stories"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Seek bar + times -->
+        <SeekBar
+            android:id="@+id/musicSeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxHeight="8dp"
+            android:minHeight="8dp"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:progressDrawable="@drawable/seek_track"
+            android:thumb="@drawable/seek_thumb"
+            android:thumbOffset="0dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/musicElapsed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="1:42"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/musicTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4:05"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Transport -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/musicPrev"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_control"
+                android:padding="15dp"
+                android:src="@drawable/ic_prev"
+                android:tint="@color/icon" />
+
+            <ImageButton
+                android:id="@+id/musicPlayPause"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginLeft="26dp"
+                android:layout_marginRight="26dp"
+                android:background="@drawable/bg_circle_accent"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_play"
+                android:tint="#FFFFFF" />
+
+            <ImageView
+                android:id="@+id/musicNext"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_control"
+                android:padding="15dp"
+                android:src="@drawable/ic_next"
+                android:tint="@color/icon" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ===== Queue / folders list ===== -->
+    <LinearLayout
+        android:id="@+id/musicListCard"
+        android:layout_width="@dimen/nav_panel_width"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_tile"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/musicTabPlaylist"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_toggle"
+                android:drawableLeft="@drawable/ic_list"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="@string/playlist"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/musicTabFolders"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_toggle"
+                android:drawableLeft="@drawable/ic_folder"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="@string/usb_folders"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Context bar: what the list shows (with a way back out of a folder) and one action
+             (scan again under the folders, play the opened folder). -->
+        <LinearLayout
+            android:id="@+id/musicListBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:minHeight="44dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/musicListBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_plain_ripple"
+                android:padding="8dp"
+                android:src="@drawable/ic_back"
+                android:tint="@color/icon"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/musicListTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/musicListAction"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_toggle"
+                android:gravity="center"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- A recycling list (only the visible rows exist), read from the music database a page at
+             a time, so a folder of hundreds of tracks opens at once. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="6dp">
+
+            <ListView
+                android:id="@+id/musicList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:cacheColorHint="@android:color/transparent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="4dp"
+                android:fastScrollEnabled="true"
+                android:listSelector="@android:color/transparent"
+                android:scrollbars="none" />
+
+            <TextView
+                android:id="@+id/musicListEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="40dp"
+                android:text="@string/music_empty"
+                android:textColor="@color/text_secondary"
+                android:textSize="16sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

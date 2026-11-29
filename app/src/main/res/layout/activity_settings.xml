@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings: tabs on the left in a rail like the home screen's, the open tab on the right as
+     one tile per section (built in SettingsActivity). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="horizontal"
+    android:padding="@dimen/gap">
+
+    <LinearLayout
+        android:layout_width="250dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_panel"
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        android:paddingTop="8dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/header_height"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_round_button"
+                android:contentDescription="@string/back"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/settings"
+                android:textColor="@color/nav_text"
+                android:textSize="24sp" />
+        </LinearLayout>
+
+        <!-- The tabs scroll when they don't all fit (smaller screens, a status bar). -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <LinearLayout android:id="@+id/tabGeneral" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_brightness" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_general" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabSound" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_sound" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_sound" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabNavigation" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_navigation" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_navigation" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabMusic" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_music" />
+                <TextView style="@style/SettingsTabText" android:text="@string/music" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabOffline" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_map" />
+                <TextView style="@style/SettingsTabText" android:text="@string/offline_title" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabApps" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_apps" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_apps" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabSecurity" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_security" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_security" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabInspect" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_inspect" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_inspect" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabCleanup" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_cleanup" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_cleanup" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tabSystem" style="@style/SettingsTab">
+                <ImageView style="@style/SettingsTabIcon" android:src="@drawable/ic_tab_system" />
+                <TextView style="@style/SettingsTabText" android:text="@string/tab_system" />
+            </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Made by: the logo, linking to the website. -->
+        <LinearLayout
+            android:id="@+id/brandLink"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_plain_ripple"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="@string/about_made_by"
+                android:src="@drawable/savage_software" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/about_brand"
+                android:textColor="@color/text_secondary"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="@dimen/gap"
+        android:layout_weight="1"
+        android:fadeScrollbars="false"
+        android:scrollbarStyle="outsideOverlay">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+</LinearLayout>

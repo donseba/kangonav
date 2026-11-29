@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- kanGOnav: its own name; the rest is shared with the Savage launcher. -->
+<resources>
+    <string name="app_name">kanGOnav</string>
+    <string name="about_brand">kanGOnav</string>
+    <string name="about_made_by">kanGOnav: freie Navigation fürs Auto</string>
+    <!-- The search index comes with the areas here, not from a USB stick. -->
+    <string name="index_missing">Noch kein Suchindex auf dem Gerät. Lade in den Einstellungen ein Gebiet herunter.</string>
+</resources>

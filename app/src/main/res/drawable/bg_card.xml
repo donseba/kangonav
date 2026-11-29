@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One settings section: a plain tile, like the home screen's cards. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tile" />
+    <corners android:radius="@dimen/corner" />
+</shape>
