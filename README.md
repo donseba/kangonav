@@ -20,6 +20,18 @@ Android 9, 2 GB RAM): a home screen with radio, music, phone and a big map panel
 The map data is © OpenStreetMap contributors (ODbL); the licence pays for the service, never for
 the data.
 
+## Download
+
+Every [release](https://github.com/donseba/kangonav/releases) has two APKs, built by GitHub
+Actions from the tagged code ([build.yml](.github/workflows/build.yml)):
+
+- `kangonav-<version>-standard.apk` runs on any unit with Android 8 or newer.
+- `kangonav-<version>-system.apk` is for units whose firmware is signed with Android's public test
+  key; there it gets system rights.
+
+`SHA256SUMS` lists their checksums. Both are signed with that public test key, so anyone can sign
+an APK the same way: install kanGOnav only from this page.
+
 ## Building
 
 ```bash

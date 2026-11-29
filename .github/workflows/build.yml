@@ -1,0 +1,84 @@
+# Builds kanGOnav's release APKs on every push and pull request, and publishes them on a
+# release for every tag vX.Y. The tag must match versionName in app/build.gradle.kts (v0.24 for
+# "0.24"). A release made on GitHub with a new tag starts this too; its APKs are added to it.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        run: |
+          version=$(sed -nE 's/^ *versionName = "([^"]+)".*/\1/p' app/build.gradle.kts)
+          [ -n "$version" ] || { echo "::error::no versionName in app/build.gradle.kts"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match versionName $version (expected v$version)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew --no-daemon :app:assembleKangonavStandardRelease :app:assembleKangonavSystemRelease
+
+      - name: Collect
+        run: |
+          v=${{ steps.version.outputs.version }}
+          mkdir dist
+          cp app/build/outputs/apk/kangonavStandard/release/app-kangonav-standard-release.apk "dist/kangonav-$v-standard.apk"
+          cp app/build/outputs/apk/kangonavSystem/release/app-kangonav-system-release.apk "dist/kangonav-$v-system.apk"
+          (cd dist && sha256sum *.apk > SHA256SUMS)
+          cat dist/SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kangonav-${{ steps.version.outputs.version }}
+          path: dist/
+          retention-days: 14
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kangonav-${{ needs.build.outputs.version }}
+          path: dist
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$GITHUB_REF_NAME
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* --title "kanGOnav ${{ needs.build.outputs.version }}" --generate-notes
+          fi
