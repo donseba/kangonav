@@ -51,6 +51,11 @@ jobs:
           cp app/build/outputs/apk/kangonavSystem/release/app-kangonav-system-release.apk "dist/kangonav-$v-system.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS)
           cat dist/SHA256SUMS
+          # Size and native ABIs of each APK, as a notice on the run.
+          for f in dist/*.apk; do
+            abis=$(unzip -l "$f" | grep -oE 'lib/[^/]+/' | sort -u | cut -d/ -f2 | paste -sd, -)
+            echo "::notice title=$(basename "$f")::$(du -m "$f" | cut -f1) MB, ABIs: ${abis:-none}"
+          done
 
       - uses: actions/upload-artifact@v7
         with:
