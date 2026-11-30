@@ -8,6 +8,9 @@ plugins {
 android {
     namespace = "com.donseba.kangonav"
     compileSdk = 36
+    // The NDK only strips debug symbols from the native libraries (MapLibre, Valhalla, Ferrostar);
+    // without this exact version they are packaged unstripped, six times as large.
+    ndkVersion = "28.2.13676358"
 
     // The Bellen screen binds the unit's HFP-client service over AIDL (see PhoneController).
     buildFeatures {

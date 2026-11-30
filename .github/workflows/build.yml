@@ -39,7 +39,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # The runner has the Android SDK (ANDROID_HOME); Gradle fetches the platform it needs.
+      # The runner has the Android SDK (ANDROID_HOME); Gradle fetches the platform it needs. The NDK
+      # of ndkVersion strips the native libraries, else the APKs are six times as large.
+      - name: NDK
+        run: |
+          ndk=$(sed -nE 's/^ *ndkVersion = "([^"]+)".*/\1/p' app/build.gradle.kts)
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null
+          ls "$ANDROID_HOME/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+
       - name: Build
         run: ./gradlew --no-daemon :app:assembleKangonavStandardRelease :app:assembleKangonavSystemRelease
 
