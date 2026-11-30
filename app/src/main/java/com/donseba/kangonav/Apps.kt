@@ -109,11 +109,27 @@ class Apps(private val context: Context) {
         get() = prefs.getBoolean(KEY_NAV_COLLAPSED, false)
         set(value) = prefs.edit().putBoolean(KEY_NAV_COLLAPSED, value).apply()
 
-    /** The primary (accent) colour of the new shell; kept across restarts. */
+    /**
+     * The theme in force, each with its light and dark side; kept across restarts. The others than
+     * the standard one need a licence ([Licentie.allowsThemes]): without one this is the standard
+     * theme, and the choice made comes back with a licence.
+     */
+    var theme: AppTheme
+        get() = (prefs.getString(KEY_THEME, null)?.let { name -> AppTheme.entries.firstOrNull { it.name == name } } ?: AppTheme.STANDARD)
+            .takeIf { it == AppTheme.STANDARD || Licentie.allowsThemes(context) } ?: AppTheme.STANDARD
+        set(value) = prefs.edit().putString(KEY_THEME, value.name).apply()
+
+    /**
+     * The primary (accent) colour of the current [theme]; kept across restarts. Each theme keeps its
+     * own choice, and has its own default until one is made.
+     */
     var accent: Accent
-        get() = prefs.getString(KEY_ACCENT, null)?.let { name -> Accent.entries.firstOrNull { it.name == name } }
-            ?: Accent.TEAL
-        set(value) = prefs.edit().putString(KEY_ACCENT, value.name).apply()
+        get() = prefs.getString(accentKey(theme), null)?.let { name -> Accent.entries.firstOrNull { it.name == name } }
+            ?: theme.defaultAccent
+        set(value) = prefs.edit().putString(accentKey(theme), value.name).apply()
+
+    // The standard theme keeps the key it has always had.
+    private fun accentKey(t: AppTheme) = if (t == AppTheme.STANDARD) KEY_ACCENT else KEY_ACCENT + "_" + t.name.lowercase()
 
     /** Starred radio stations, kept across restarts. Our own list — no hardware preset limit. */
     /** The radio's five preset buttons as the driver stored them (long-press); null = not set. */
@@ -304,6 +320,7 @@ class Apps(private val context: Context) {
         private const val KEY_APPEARANCE = "appearance"
         private const val KEY_NAV_COLLAPSED = "nav_collapsed"
         private const val KEY_ACCENT = "accent"
+        private const val KEY_THEME = "theme"
         private const val KEY_RADIO_FAVORITES = "radio_favorites"
         private const val KEY_OFFLINE_DONE = "offline_done"
         private const val KEY_MAP_FLAT = "map_flat"

@@ -16,7 +16,8 @@ import java.time.LocalDate
 
 /**
  * The kanGOnav licence: it unlocks the built-in map with offline navigation,
- * the area downloads and the route server. Without one, the map panel holds an app of your choice.
+ * the area downloads, the route server and the themes besides the standard one. Without one, the
+ * map panel holds an app of your choice.
  *
  * The customer types a short code (KGN-XXXX-XXXX-XXXX-XXXX); [activate] fetches the signed licence
  * for it from the server once, and from then on it is checked offline with the public key in
@@ -56,6 +57,9 @@ object Licentie {
 
     /** The built-in map and navigation may be used: a licence, also an expired one (what is on the unit keeps working). */
     fun allowsMap(context: Context) = state(context) != State.NONE
+
+    /** The themes besides the standard one (Outrun, Catppuccin, Gruvbox): a licence, also an expired one. */
+    fun allowsThemes(context: Context) = state(context) != State.NONE
 
     /** Adds the licence code to a request to the server (downloads, routes). */
     fun sign(context: Context, connection: HttpURLConnection) {

@@ -144,12 +144,16 @@ class ShellActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
         night = DayNight.wantsNight(Apps(newBase).appearance)
+        look = Apps(newBase).theme
         language = AppLanguage.current(newBase)
         applyOverrideConfiguration(DayNight.configuration(newBase, night))
     }
 
     // The language this screen was built in; a change in Settings rebuilds it (followDayNight).
     private var language = AppLanguage.EN
+
+    // The theme this screen was built in (standard or Outrun); a change rebuilds it too.
+    private var look = AppTheme.STANDARD
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -1350,13 +1354,13 @@ class ShellActivity : ComponentActivity() {
         if (!Variant.MAPBOX) MapLibreConnector.supported()
         else apps.useMapLibre && MapLibreConnector.supported() && Licentie.allowsMap(this)
 
-    /** Rebuilds the screen when light/dark, the accent colour, the language or the map panel's app changed. */
+    /** Rebuilds the screen when light/dark, the theme, the accent colour, the language or the map panel's app changed. */
     private fun followDayNight(): Boolean {
         val panelChanged = apps.mapApp != mapApp
         // A licence activated or gone (kanGOnav: map or choice), or another engine.
         val engineChanged = mapApp == null &&
             (mapChoiceShown == ownMapAllowed() || (!mapChoiceShown && wantsMapLibre() != builtWithMapLibre))
-        if (DayNight.wantsNight(apps.appearance) == night && apps.accent == accent && apps.language == language &&
+        if (DayNight.wantsNight(apps.appearance) == night && apps.theme == look && apps.accent == accent && apps.language == language &&
             !panelChanged && !engineChanged
         ) {
             followMapLight()

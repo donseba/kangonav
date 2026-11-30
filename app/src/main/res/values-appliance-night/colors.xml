@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Outrun by night: deep violet with neon pink and cyan. Every colour is here: see AppTheme. -->
+    <color name="bg">#0D0221</color>
+    <color name="tile">#1A0B38</color>
+    <color name="bar">#140630</color>
+    <color name="text">#F6EAFF</color>
+    <color name="text_secondary">#B79BDA</color>
+    <color name="icon">#F6EAFF</color>
+    <color name="nav_tile">#241050</color>
+    <color name="nav_button">#2D1262</color>
+    <color name="nav_border">#FF3EA5</color>
+    <color name="nav_text">#FFD6F2</color>
+    <color name="nav_text_dim">#C99BDC</color>
+    <color name="active_border">#FF4FB3</color>
+    <color name="accent_fill">#A0127E</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="ripple">#33FF6AD5</color>
+    <color name="control_fill">#271254</color>
+    <color name="control_stroke">#43207A</color>
+    <color name="scale_fill">#100427</color>
+    <color name="track">#3A1C66</color>
+    <color name="teal">#00E1F0</color>
+    <color name="teal_dim">#1D6E82</color>
+    <color name="on_teal">#0D0221</color>
+    <color name="nav_item_text">#DCCBF2</color>
+    <color name="nav_item_text_active">#FFFFFF</color>
+    <color name="accent_teal">#00C9DE</color>
+    <color name="accent_blue">#4D7CFF</color>
+    <color name="accent_green">#1FD18B</color>
+    <color name="accent_orange">#FF8C42</color>
+    <color name="accent_red">#FF3864</color>
+    <color name="accent_purple">#A64DFF</color>
+    <color name="accent_pink">#FF2A9D</color>
+    <color name="ok">#3EE38F</color>
+    <color name="risk_medium">#FFB443</color>
+    <color name="risk_high">#FF4F6D</color>
+    <color name="route_faster">#2EE59D</color>
+    <color name="route_label_other">#3A1C66</color>
+    <color name="speed_slight">#FF9F1C</color>
+    <color name="speed_over">#FF3864</color>
+    <color name="panel_stroke">#66FF2A9D</color>
+    <color name="accent_glow">#6A2BFF</color>
+</resources>

@@ -224,7 +224,7 @@
                     android:paddingLeft="20dp"
                     android:paddingRight="20dp"
                     android:text="@string/call_action"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/on_accent"
                     android:textSize="19sp" />
             </LinearLayout>
 

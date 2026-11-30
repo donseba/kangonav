@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gruvbox by night: its dark palette (github.com/morhetz/gruvbox, MIT). Its accents are bright, so text on them is dark. Every colour is here: see AppTheme. -->
+    <color name="bg">#1D2021</color>
+    <color name="tile">#282828</color>
+    <color name="bar">#282828</color>
+    <color name="text">#EBDBB2</color>
+    <color name="text_secondary">#A89984</color>
+    <color name="icon">#EBDBB2</color>
+    <color name="nav_tile">#3C3836</color>
+    <color name="nav_button">#3C3836</color>
+    <color name="nav_border">#FABD2F</color>
+    <color name="nav_text">#EBDBB2</color>
+    <color name="nav_text_dim">#A89984</color>
+    <color name="active_border">#FABD2F</color>
+    <color name="accent_fill">#D65D0E</color>
+    <color name="on_accent">#1D2021</color>
+    <color name="ripple">#33EBDBB2</color>
+    <color name="control_fill">#3C3836</color>
+    <color name="control_stroke">#504945</color>
+    <color name="scale_fill">#1D2021</color>
+    <color name="track">#504945</color>
+    <color name="teal">#8EC07C</color>
+    <color name="teal_dim">#689D6A</color>
+    <color name="on_teal">#1D2021</color>
+    <color name="nav_item_text">#D5C4A1</color>
+    <color name="nav_item_text_active">#1D2021</color>
+    <color name="accent_teal">#8EC07C</color>
+    <color name="accent_blue">#83A598</color>
+    <color name="accent_green">#B8BB26</color>
+    <color name="accent_orange">#FE8019</color>
+    <color name="accent_red">#FB4934</color>
+    <color name="accent_purple">#B16286</color>
+    <color name="accent_pink">#D3869B</color>
+    <color name="ok">#B8BB26</color>
+    <color name="risk_medium">#FABD2F</color>
+    <color name="risk_high">#FB4934</color>
+    <color name="route_faster">#B8BB26</color>
+    <color name="route_label_other">#BDAE93</color>
+    <color name="speed_slight">#FE8019</color>
+    <color name="speed_over">#FB4934</color>
+    <color name="panel_stroke">#00000000</color>
+    <color name="accent_glow">#FABD2F</color>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outrun: the panels' thin edge in the primary colour, faint by day (color-night: stronger).
+     Only the Outrun panels use it (drawable-appliance-v24). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.3" android:color="?attr/accentColor" />
+</selector>

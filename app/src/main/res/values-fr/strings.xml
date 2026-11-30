@@ -125,6 +125,14 @@
     <string name="accent_orange">Orange</string>
     <string name="accent_red">Rouge</string>
     <string name="accent_purple">Violet</string>
+    <string name="accent_pink">Rose</string>
+    <string name="accent_note">Chaque thème garde sa propre couleur principale.</string>
+    <string name="theme_licentie">Outrun, Catppuccin et Gruvbox sont inclus dans la licence.</string>
+    <string name="theme_title">Thème</string>
+    <string name="theme_standard">Standard</string>
+    <string name="theme_outrun">Outrun</string>
+    <string name="theme_catppuccin">Catppuccin</string>
+    <string name="theme_gruvbox">Gruvbox</string>
     <string name="phone">Téléphone</string>
     <string name="call_tab_active">Appel</string>
     <string name="call_tab_keypad">Clavier</string>

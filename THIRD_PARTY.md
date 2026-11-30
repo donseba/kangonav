@@ -12,6 +12,7 @@ kanGOnav's own code is under the PolyForm Noncommercial License 1.0.0 (see LICEN
 | Noto Sans (in `app/src/main/assets/maplibre/fonts`) | map labels | SIL Open Font License 1.1 (`OFL.txt`) |
 | Map icons (Protomaps basemaps-assets) | map symbols | MIT |
 | [PMTiles](https://github.com/protomaps/PMTiles) | the map file format | BSD-3-Clause |
+| [Catppuccin](https://github.com/catppuccin/catppuccin) and [Gruvbox](https://github.com/morhetz/gruvbox) palettes | the Catppuccin and Gruvbox themes (screens and map) | MIT |
 | AndroidX, Kotlin | the app | Apache-2.0 |
 
 **Map data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under

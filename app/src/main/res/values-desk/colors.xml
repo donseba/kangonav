@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catppuccin by day: its Latte palette (github.com/catppuccin, MIT). Every colour is here: see AppTheme. -->
+    <color name="bg">#DCE0E8</color>
+    <color name="tile">#EFF1F5</color>
+    <color name="bar">#EFF1F5</color>
+    <color name="text">#4C4F69</color>
+    <color name="text_secondary">#6C6F85</color>
+    <color name="icon">#4C4F69</color>
+    <color name="nav_tile">#CCD0DA</color>
+    <color name="nav_button">#CCD0DA</color>
+    <color name="nav_border">#7287FD</color>
+    <color name="nav_text">#4C4F69</color>
+    <color name="nav_text_dim">#6C6F85</color>
+    <color name="active_border">#7287FD</color>
+    <color name="accent_fill">#7287FD</color>
+    <color name="on_accent">#EFF1F5</color>
+    <color name="ripple">#1F4C4F69</color>
+    <color name="control_fill">#CCD0DA</color>
+    <color name="control_stroke">#BCC0CC</color>
+    <color name="scale_fill">#E6E9EF</color>
+    <color name="track">#BCC0CC</color>
+    <color name="teal">#179299</color>
+    <color name="teal_dim">#7C7F93</color>
+    <color name="on_teal">#EFF1F5</color>
+    <color name="nav_item_text">#4C4F69</color>
+    <color name="nav_item_text_active">#EFF1F5</color>
+    <color name="accent_teal">#179299</color>
+    <color name="accent_blue">#1E66F5</color>
+    <color name="accent_green">#40A02B</color>
+    <color name="accent_orange">#FE640B</color>
+    <color name="accent_red">#D20F39</color>
+    <color name="accent_purple">#8839EF</color>
+    <color name="accent_pink">#EA76CB</color>
+    <color name="ok">#40A02B</color>
+    <color name="risk_medium">#DF8E1D</color>
+    <color name="risk_high">#D20F39</color>
+    <color name="route_faster">#40A02B</color>
+    <color name="route_label_other">#4C4F69</color>
+    <color name="speed_slight">#FE640B</color>
+    <color name="speed_over">#D20F39</color>
+    <color name="panel_stroke">#00000000</color>
+    <color name="accent_glow">#7287FD</color>
+</resources>

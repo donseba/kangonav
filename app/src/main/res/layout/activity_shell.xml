@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@drawable/bg_window"
     android:orientation="horizontal"
     android:padding="@dimen/gap">
 
@@ -805,7 +805,7 @@
                                     android:paddingTop="13dp"
                                     android:paddingBottom="13dp"
                                     android:text="@string/nav_start"
-                                    android:textColor="#FFFFFF"
+                                    android:textColor="@color/on_accent"
                                     android:textSize="16sp"
                                     tools:ignore="UnusedAttribute" />
                             </LinearLayout>

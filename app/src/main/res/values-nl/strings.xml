@@ -126,6 +126,14 @@
     <string name="accent_orange">Oranje</string>
     <string name="accent_red">Rood</string>
     <string name="accent_purple">Paars</string>
+    <string name="accent_pink">Roze</string>
+    <string name="accent_note">Elk thema onthoudt zijn eigen primaire kleur.</string>
+    <string name="theme_licentie">Outrun, Catppuccin en Gruvbox horen bij de licentie.</string>
+    <string name="theme_title">Thema</string>
+    <string name="theme_standard">Standaard</string>
+    <string name="theme_outrun">Outrun</string>
+    <string name="theme_catppuccin">Catppuccin</string>
+    <string name="theme_gruvbox">Gruvbox</string>
     <string name="phone">Telefoon</string>
     <string name="call_tab_active">Gesprek</string>
     <string name="call_tab_keypad">Toetsen</string>

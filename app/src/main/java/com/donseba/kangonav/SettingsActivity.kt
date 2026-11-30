@@ -383,7 +383,7 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
             Badge(getString(if (libre) R.string.map_engine_maplibre else R.string.map_engine_mapbox), R.color.ok),
         ) {
             // The built-in MapLibre map (kanGOnav) needs a licence: ask for the code first.
-            if (!libre && licence == Licentie.State.NONE) return@row licenceDialog(thenMapLibre = true)
+            if (!libre && licence == Licentie.State.NONE) return@row licenceDialog(getString(R.string.licentie_nodig)) { apps.useMapLibre = true }
             apps.useMapLibre = !libre
             render()
         }
@@ -429,11 +429,14 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
             Licentie.State.EXPIRED -> getString(R.string.licentie_verlopen, info!!.name, info.until) + "\n" + getString(R.string.licentie_waar) to
                 Badge(getString(R.string.licentie_verlengen), R.color.risk_high)
         }
-        row(getString(R.string.licentie), summary, badge) { licenceDialog(thenMapLibre = false) }
+        row(getString(R.string.licentie), summary, badge) { licenceDialog() }
     }
 
-    /** Asks for a licence code and activates it; [thenMapLibre]: switch to the built-in map once it works. */
-    private fun licenceDialog(thenMapLibre: Boolean) {
+    /**
+     * Asks for a licence code and activates it. [needed]: what asks for the licence, shown first;
+     * [then]: what to do once it works (the built-in map, a theme).
+     */
+    private fun licenceDialog(needed: String? = null, then: () -> Unit = {}) {
         val field = EditText(this).apply {
             hint = "KGN-XXXX-XXXX-XXXX-XXXX"
             isSingleLine = true
@@ -443,7 +446,7 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
             setPadding(dp(20), dp(8), dp(20), 0)
             addView(field)
         }
-        val message = (if (thenMapLibre) getString(R.string.licentie_nodig) + "\n\n" else "") + getString(R.string.licentie_uitleg) +
+        val message = (needed?.let { it + "\n\n" } ?: "") + getString(R.string.licentie_uitleg) +
             "\n\n" + getString(R.string.licentie_waar)
         AlertDialog.Builder(this, dialogTheme(night))
             .setTitle(R.string.licentie_titel)
@@ -454,7 +457,7 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
                     if (isDestroyed) return@activate
                     result.onSuccess { info ->
                         Toast.makeText(this, getString(R.string.licentie_klaar, info.name), Toast.LENGTH_LONG).show()
-                        if (thenMapLibre) apps.useMapLibre = true
+                        then()
                     }.onFailure {
                         Toast.makeText(this, getString(R.string.licentie_fout, it.message ?: it.javaClass.simpleName), Toast.LENGTH_LONG).show()
                     }
@@ -521,7 +524,7 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
             row(g.name, text, badge) {
                 when {
                     busy || queued -> Unit
-                    (newer || !on) && !licensed -> licenceDialog(thenMapLibre = false)
+                    (newer || !on) && !licensed -> licenceDialog()
                     newer || !on -> {
                         Gebieden.start(this, apps.gebiedenSource, offered.firstOrNull { it.id == g.id } ?: g)
                         render()
@@ -930,6 +933,23 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
             }
         }
 
+        section(R.string.theme_title)
+        val themes = AppTheme.entries
+        val themesAllowed = Licentie.allowsThemes(this)
+        var themeChips: List<View> = emptyList()
+        themeChips = segments(themes.map { getString(it.labelRes) }, themes.indexOf(apps.theme), themes.map { swatch(it.swatch) }, 17f) { i ->
+            val chosen = themes[i]
+            if (chosen == apps.theme) return@segments
+            if (chosen != AppTheme.STANDARD && !themesAllowed) {
+                // The other themes come with a licence: ask for the code, and switch once it works.
+                themeChips.forEachIndexed { j, chip -> chip.isSelected = themes[j] == apps.theme }
+                return@segments licenceDialog(getString(R.string.theme_licentie)) { apps.theme = chosen; recreate() }
+            }
+            apps.theme = chosen
+            recreate() // the new colours; the home screen follows when it comes back
+        }
+        if (!themesAllowed) note(getString(R.string.theme_licentie))
+
         section(R.string.appearance_title)
         val looks = Appearance.entries
         segments(
@@ -958,6 +978,7 @@ class SettingsActivity : androidx.activity.ComponentActivity() {
                 recreate()
             }
         }
+        note(getString(R.string.accent_note))
 
         section(R.string.status_bar_title)
         val hidden = StatusBarClock.isHidden(this)

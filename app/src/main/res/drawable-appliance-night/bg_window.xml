@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outrun by night: deep violet above, a magenta glow along the bottom, as at the horizon. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#0B021C" android:centerColor="#12042B" android:endColor="#3A0950" />
+</shape>

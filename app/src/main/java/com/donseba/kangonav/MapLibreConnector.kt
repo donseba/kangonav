@@ -112,6 +112,9 @@ class MapLibreConnector private constructor(
     private var map: MapLibreMap? = null
     private var style: Style? = null
     private var dark = true
+
+    // Each theme has its own map and route colours; a theme change rebuilds the screen.
+    private val theme = Apps(activity).theme
     private var centeredOnFix = false
     private var shown: LatLon? = null
     private var hint: TextView? = null
@@ -943,13 +946,13 @@ class MapLibreConnector private constructor(
             )
         }
         val casing = LineLayer(CASING_LAYER, ROUTES).withProperties(
-            PropertyFactory.lineColor(if (dark) Color.parseColor("#141722") else Color.parseColor("#4a4f5c")),
+            PropertyFactory.lineColor(Color.parseColor(if (dark) theme.routeCasing.second else theme.routeCasing.first)),
             PropertyFactory.lineWidth(width(1.45f)),
             PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
             PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
         )
         val alt = LineLayer(ALT_LAYER, ROUTES).withProperties(
-            PropertyFactory.lineColor(if (dark) Color.parseColor("#7d86a3") else Color.parseColor("#9aa1b0")),
+            PropertyFactory.lineColor(Color.parseColor(if (dark) theme.routeAlt.second else theme.routeAlt.first)),
             PropertyFactory.lineWidth(width(1f)),
             PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
             PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
@@ -1003,7 +1006,8 @@ class MapLibreConnector private constructor(
         showHint(file == null)
         loadedFile = fileKey()
         if (file == null) return
-        val name = if (dark) "maplibre/style-dark.json" else "maplibre/style-light.json"
+        // The theme's map (style-outrun-dark.json and so on), light or dark.
+        val name = "maplibre/style-${theme.mapName}${if (dark) "dark" else "light"}.json"
         val json = activity.assets.open(name).bufferedReader().use { it.readText() }.replace("{KAART}", file.absolutePath)
         Log.i(TAG, "Map: ${file.parentFile?.name}/${file.name}")
         style = null

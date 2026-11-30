@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catppuccin by night: its Mocha palette (github.com/catppuccin, MIT). Its accents are light, so text on them is dark. Every colour is here: see AppTheme. -->
+    <color name="bg">#11111B</color>
+    <color name="tile">#1E1E2E</color>
+    <color name="bar">#181825</color>
+    <color name="text">#CDD6F4</color>
+    <color name="text_secondary">#A6ADC8</color>
+    <color name="icon">#CDD6F4</color>
+    <color name="nav_tile">#313244</color>
+    <color name="nav_button">#313244</color>
+    <color name="nav_border">#B4BEFE</color>
+    <color name="nav_text">#CDD6F4</color>
+    <color name="nav_text_dim">#A6ADC8</color>
+    <color name="active_border">#B4BEFE</color>
+    <color name="accent_fill">#585B70</color>
+    <color name="on_accent">#11111B</color>
+    <color name="ripple">#33CDD6F4</color>
+    <color name="control_fill">#313244</color>
+    <color name="control_stroke">#45475A</color>
+    <color name="scale_fill">#181825</color>
+    <color name="track">#45475A</color>
+    <color name="teal">#94E2D5</color>
+    <color name="teal_dim">#45475A</color>
+    <color name="on_teal">#11111B</color>
+    <color name="nav_item_text">#BAC2DE</color>
+    <color name="nav_item_text_active">#11111B</color>
+    <color name="accent_teal">#94E2D5</color>
+    <color name="accent_blue">#89B4FA</color>
+    <color name="accent_green">#A6E3A1</color>
+    <color name="accent_orange">#FAB387</color>
+    <color name="accent_red">#F38BA8</color>
+    <color name="accent_purple">#CBA6F7</color>
+    <color name="accent_pink">#F5C2E7</color>
+    <color name="ok">#A6E3A1</color>
+    <color name="risk_medium">#F9E2AF</color>
+    <color name="risk_high">#F38BA8</color>
+    <color name="route_faster">#A6E3A1</color>
+    <color name="route_label_other">#BAC2DE</color>
+    <color name="speed_slight">#FAB387</color>
+    <color name="speed_over">#F38BA8</color>
+    <color name="panel_stroke">#00000000</color>
+    <color name="accent_glow">#B4BEFE</color>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Outrun by day: sunset pastels, deep purple text, readable in sunlight. Every colour is here: see AppTheme. -->
+    <color name="bg">#F6E8F7</color>
+    <color name="tile">#FFF9FD</color>
+    <color name="bar">#FFF4FB</color>
+    <color name="text">#24082F</color>
+    <color name="text_secondary">#734C86</color>
+    <color name="icon">#3A0F4D</color>
+    <color name="nav_tile">#F6D9F0</color>
+    <color name="nav_button">#F7D2EF</color>
+    <color name="nav_border">#E37BC6</color>
+    <color name="nav_text">#4A0B5E</color>
+    <color name="nav_text_dim">#8A4C9C</color>
+    <color name="active_border">#C8117A</color>
+    <color name="accent_fill">#C8117A</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="ripple">#1F4A0B5E</color>
+    <color name="control_fill">#F3DFF2</color>
+    <color name="control_stroke">#E4BFE6</color>
+    <color name="scale_fill">#F8ECF8</color>
+    <color name="track">#E5C6EA</color>
+    <color name="teal">#0092AD</color>
+    <color name="teal_dim">#4F8C9E</color>
+    <color name="on_teal">#FFFFFF</color>
+    <color name="nav_item_text">#3A0F4D</color>
+    <color name="nav_item_text_active">#FFFFFF</color>
+    <color name="accent_teal">#0093AD</color>
+    <color name="accent_blue">#3D5AFE</color>
+    <color name="accent_green">#12945A</color>
+    <color name="accent_orange">#E8650F</color>
+    <color name="accent_red">#D81B4F</color>
+    <color name="accent_purple">#8A2BE2</color>
+    <color name="accent_pink">#E0157F</color>
+    <color name="ok">#1B8A4C</color>
+    <color name="risk_medium">#B45A00</color>
+    <color name="risk_high">#D1164A</color>
+    <color name="route_faster">#12945A</color>
+    <color name="route_label_other">#3A0F4D</color>
+    <color name="speed_slight">#E8650F</color>
+    <color name="speed_over">#D3214A</color>
+    <color name="panel_stroke">#33C8117A</color>
+    <color name="accent_glow">#FF8A3D</color>
+</resources>

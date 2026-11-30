@@ -40,6 +40,7 @@
     <color name="accent_orange">#E07B1A</color>
     <color name="accent_red">#D64545</color>
     <color name="accent_purple">#7C53D6</color>
+    <color name="accent_pink">#D63384</color>
 
     <!-- Status in the settings: fine, worth a look, suspicious / missing. -->
     <color name="ok">#2E7D32</color>
@@ -52,4 +53,9 @@
     <!-- Our speed above the posted limit: a little (up to 5 km/h) and more. -->
     <color name="speed_slight">#E07B1A</color>
     <color name="speed_over">#D32F2F</color>
+
+    <!-- Only Outrun draws these (drawable-appliance): an edge round the panels and the far end of
+         the selected item's gradient. Here only so every colour has a standard value. -->
+    <color name="panel_stroke">#00000000</color>
+    <color name="accent_glow">#7C53D6</color>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outrun by day: a pale sunset, lavender above and pink towards the bottom. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#F3E9FB" android:centerColor="#F6E8F7" android:endColor="#FBDDEE" />
+</shape>

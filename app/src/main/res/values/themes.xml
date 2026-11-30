@@ -22,7 +22,7 @@
          Swiping down from the top still brings the status bar and notifications back. -->
     <style name="Theme.Kangoo" parent="Base.Kangoo">
         <item name="android:windowFullscreen">true</item>
-        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowBackground">@drawable/bg_window</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
         <item name="android:colorAccent">@color/nav_text</item>
@@ -45,6 +45,9 @@
     </style>
     <style name="Theme.Kangoo.Purple" parent="Theme.Kangoo">
         <item name="accentColor">@color/accent_purple</item>
+    </style>
+    <style name="Theme.Kangoo.Pink" parent="Theme.Kangoo">
+        <item name="accentColor">@color/accent_pink</item>
     </style>
 
     <style name="Tile">

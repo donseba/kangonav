@@ -64,12 +64,19 @@ object DayNight {
     private const val TWILIGHT_MIN = 35
 
     /**
-     * Makes a screen use the light (values) or dark (values-night) colours, chosen here rather than
-     * by the system: the unit's Android may have no dark mode, and the launcher follows the sun.
+     * A screen's configuration override: the theme's light (values) or dark (values-night) colours,
+     * chosen here rather than by the system (the unit's Android may have no dark mode, and the
+     * launcher follows the sun), and the launcher's own language. The theme is a UI-mode type
+     * ([AppTheme.uiModeType]); the standard theme keeps the unit's own type.
      */
-    /** A screen's configuration override: day or night, and the launcher's own language. */
     fun configuration(base: Context, night: Boolean) = Configuration().apply {
-        uiMode = (base.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+        val current = base.resources.configuration.uiMode
+        val ownType = current and Configuration.UI_MODE_TYPE_MASK
+        val type = when (val theme = Apps(base).theme) {
+            AppTheme.STANDARD -> if (ownType in AppTheme.claimedTypes) Configuration.UI_MODE_TYPE_NORMAL else ownType
+            else -> theme.uiModeType
+        }
+        uiMode = (current and (Configuration.UI_MODE_NIGHT_MASK or Configuration.UI_MODE_TYPE_MASK).inv()) or type or
             if (night) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
         setLocale(AppLanguage.current(base).locale)
     }
